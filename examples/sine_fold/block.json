@@ -1,0 +1,29 @@
+{
+ "schema": "isvf.block",
+ "version": 1,
+ "id": "vendor.osc.sine_fold",
+ "blockVersion": 1,
+ "name": "Sine Fold",
+ "family": "osc",
+ "tags": ["example", "wavefolder"],
+ "scope": "voice",
+ "vendor": "Your name or company",
+ "ports": {
+  "in": [{"id": "fm", "kind": "audio-mod", "channels": 1}],
+  "out": [{"id": "out", "kind": "audio", "channels": 2}]
+ },
+ "params": [
+  {"id": "level", "name": "Level", "min": 0, "max": 1, "def": 0.8, "skew": 1, "type": "float"},
+  {"id": "tune", "name": "Tune", "min": -24, "max": 24, "def": 0, "skew": 1, "type": "float"},
+  {"id": "fine", "name": "Fine", "min": -100, "max": 100, "def": 0, "skew": 1, "type": "float"},
+  {"id": "fold", "name": "Fold", "min": 0, "max": 1, "def": 0.2, "skew": 1, "type": "float"},
+  {"id": "fm", "name": "FM Amount", "min": 0, "max": 1, "def": 0, "skew": 1, "type": "float"},
+  {"id": "oct", "name": "Octave", "min": -2, "max": 2, "def": 0, "type": "int"},
+  {"id": "shape", "name": "Fold Shape", "min": 0, "max": 1, "def": 0, "type": "choice", "choices": ["Sine", "Soft"]}
+ ],
+ "faces": ["card", "editor"],
+ "views": ["classic", "popout", "side", "knobs"],
+ "picture": "wave",
+ "licence": "MPL-2.0",
+ "credits": "Written from the block template; no code from elsewhere."
+}

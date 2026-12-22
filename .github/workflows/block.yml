@@ -1,0 +1,71 @@
+# LiveWire builds a block here, on your own GitHub: free for a public repository. It runs when LiveWire sends a new request.json.
+name: Block
+on:
+  push:
+    paths: [request.json]
+permissions:
+  contents: read
+concurrency:
+  group: block
+  cancel-in-progress: true
+jobs:
+  source:
+    name: Write and check the block
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - run: sudo apt-get install -y ninja-build > /dev/null
+      - run: grep -q '"anthropic"' request.json && pip install --quiet "anthropic>=1,<2" || true
+      - name: Write and check
+        run: python3 tools/blockkit/run.py source
+        env:
+          AI_KEY_ANTHROPIC: ${{ secrets.AI_KEY_ANTHROPIC }}
+          AI_KEY_OPENROUTER: ${{ secrets.AI_KEY_OPENROUTER }}
+          AI_KEY_GOOGLE: ${{ secrets.AI_KEY_GOOGLE }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: report, path: out/report.json, retention-days: 5}
+      - uses: actions/upload-artifact@v7
+        with: {name: source, path: out/source, retention-days: 5}
+  build:
+    name: Build for ${{ matrix.name }}
+    needs: source
+    strategy:
+      matrix:
+        include:
+          - {name: macOS, os: macos-latest}
+          - {name: Windows, os: windows-2022}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {name: source, path: out/source}
+      - name: Build and check on macOS
+        if: runner.os == 'macOS'
+        run: python3 tools/blockkit/run.py build && python3 tools/blockkit/run.py build x86_64
+      - name: Build and check on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\blockkit\windows.cmd
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: {name: 'report-${{ matrix.name }}', path: out/report.json, retention-days: 5}
+      - uses: actions/upload-artifact@v7
+        with: {name: 'part-${{ matrix.name }}', path: out/part, retention-days: 5}
+  pack:
+    name: Put it together
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {path: parts}
+      - run: mkdir -p out && mv parts/source out/source && python3 tools/blockkit/run.py pack parts/part-*
+      - uses: actions/upload-artifact@v7
+        with: {name: block, path: out/block, retention-days: 5}

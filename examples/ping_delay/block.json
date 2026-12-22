@@ -1,0 +1,81 @@
+{
+ "schema": "isvf.block",
+ "version": 1,
+ "id": "interstate.fx.ping_delay",
+ "blockVersion": 1,
+ "name": "Ping Pong Delay",
+ "family": "fx",
+ "tags": [
+  "delay",
+  "stereo"
+ ],
+ "scope": "global",
+ "vendor": "InterState",
+ "ports": {
+  "in": [
+   {
+    "id": "in",
+    "kind": "audio",
+    "channels": 2
+   }
+  ],
+  "out": [
+   {
+    "id": "out",
+    "kind": "audio",
+    "channels": 2
+   }
+  ]
+ },
+ "params": [
+  {
+   "id": "time",
+   "name": "Time",
+   "min": 10,
+   "max": 1000,
+   "def": 300,
+   "skew": 0.5,
+   "type": "float"
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "min": 0,
+   "max": 0.9,
+   "def": 0.4,
+   "skew": 1,
+   "type": "float"
+  },
+  {
+   "id": "tone",
+   "name": "Tone",
+   "min": 0,
+   "max": 1,
+   "def": 0.6,
+   "skew": 1,
+   "type": "float"
+  },
+  {
+   "id": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 1,
+   "def": 0.35,
+   "skew": 1,
+   "type": "float"
+  }
+ ],
+ "faces": [
+  "card",
+  "editor"
+ ],
+ "views": [
+  "classic",
+  "popout",
+  "side",
+  "knobs"
+ ],
+ "picture": "echoes",
+ "licence": "MPL-2.0",
+ "credits": "A ping-pong delay, written for the block library."
+}

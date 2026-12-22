@@ -1,0 +1,96 @@
+{
+ "schema": "isvf.block",
+ "version": 1,
+ "id": "interstate.filter.two_pole",
+ "blockVersion": 1,
+ "name": "2-Pole Filter",
+ "family": "filter",
+ "tags": [
+  "filter",
+  "12 dB",
+  "state variable"
+ ],
+ "scope": "voice",
+ "vendor": "InterState",
+ "ports": {
+  "in": [
+   {
+    "id": "in",
+    "kind": "audio",
+    "channels": 2
+   }
+  ],
+  "out": [
+   {
+    "id": "out",
+    "kind": "audio",
+    "channels": 2
+   }
+  ]
+ },
+ "params": [
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "min": 20,
+   "max": 20000,
+   "def": 1000,
+   "skew": 0.25,
+   "type": "float"
+  },
+  {
+   "id": "reso",
+   "name": "Resonance",
+   "min": 0,
+   "max": 1,
+   "def": 0.2,
+   "skew": 1,
+   "type": "float"
+  },
+  {
+   "id": "mode",
+   "name": "Mode",
+   "min": 0,
+   "max": 3,
+   "def": 0,
+   "type": "choice",
+   "choices": [
+    "Low Pass",
+    "Band Pass",
+    "High Pass",
+    "Notch"
+   ]
+  },
+  {
+   "id": "keytrack",
+   "name": "Key Tracking",
+   "min": 0,
+   "max": 1,
+   "def": 0,
+   "skew": 1,
+   "type": "float"
+  },
+  {
+   "id": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 1,
+   "def": 0,
+   "skew": 1,
+   "type": "float"
+  }
+ ],
+ "faces": [
+  "card",
+  "editor"
+ ],
+ "views": [
+  "classic",
+  "popout",
+  "side",
+  "knobs"
+ ],
+ "picture": "response",
+ "licence": "MPL-2.0",
+ "credits": "A state-variable filter (topology-preserving transform), written for the block library."
+}
